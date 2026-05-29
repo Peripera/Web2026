@@ -31,13 +31,13 @@ services:
       - solr-precreate
       - tutorbot-exercises
 
-  ollama:
-    image: ollama/ollama:latest
-    container_name: tutorbot-ollama
-    ports:
-      - '11434:11434'
-    volumes:
-      - ollama-data:/root/.ollama
+ #  ollama:
+ #  image: ollama/ollama:latest
+ #  container_name: tutorbot-ollama
+ #  ports:
+ #     - '11434:11434'
+ #  volumes:
+ #    - ollama-data:/root/.ollama
 
   oracle-db:
     image: gvenzl/oracle-xe:21-slim
@@ -48,7 +48,8 @@ services:
       APP_USER_PASSWORD: password
     ports:
       - "1522:1521"
-    mem_limit: 2g
+    mem_limit: 4g
+    shm_size: 1g
     healthcheck:
       test: ["CMD", "healthcheck.sh"]
       interval: 30s
@@ -57,4 +58,4 @@ services:
 
 volumes:
   mongo-data:
-  ollama-data:
+# ollama-data:
